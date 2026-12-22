@@ -5,7 +5,8 @@ import { MAX_MESSAGE_LEN } from "@tsc/shared";
 type Phase = "home" | "rules" | "queue" | "chat" | "ended";
 type Msg = { id: string; from: "me" | "stranger" | "system"; text: string; ts: number };
 
-const WS_URL = (import.meta as any).env?.VITE_WS_URL || "ws://localhost:3001";
+const envWs = (import.meta as any).env?.VITE_WS_URL as string | undefined;
+const WS_URL = envWs || (location.hostname === "localhost" || location.hostname === "127.0.0.1" ? "ws://localhost:3001" : "");
 
 function uid() {
   const k = "tsc_device_id";
@@ -33,6 +34,12 @@ export function App() {
 
   function connect() {
     if (wsRef.current && wsRef.current.readyState <= 1) return wsRef.current;
+    if (!WS_URL) {
+      setStatus("Server not configured");
+      setEndReason("Chat server is not configured yet. Set VITE_WS_URL to your deployed WebSocket server.");
+      setPhase("ended");
+      return null;
+    }
     const ws = new WebSocket(WS_URL);
     wsRef.current = ws;
     setStatus("Connecting...");

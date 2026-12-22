@@ -4,7 +4,7 @@
     runtime: node
     plan: free
     rootDir: .
-    buildCommand: npm install && npm run build -w shared && npm run build -w server
+    buildCommand: npm install
     startCommand: npm run start -w server
     healthCheckPath: /health
     envVars:
