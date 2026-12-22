@@ -1,0 +1,6 @@
+node_modules
+.git
+web/dist
+server/dist
+shared/dist
+*.log

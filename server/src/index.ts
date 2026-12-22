@@ -1,4 +1,4 @@
-﻿import { WebSocketServer, WebSocket } from "ws";
+import { WebSocketServer, WebSocket } from "ws";
 import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
 import { MAX_MESSAGE_LEN, type ClientEvent, type ServerEvent } from "@tsc/shared";

@@ -1,4 +1,4 @@
-﻿services:
+services:
   - type: web
     name: two-strangers-clone-server
     runtime: node
